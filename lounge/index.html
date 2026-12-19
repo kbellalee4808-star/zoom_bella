@@ -31,12 +31,17 @@ h1,h2,h3,.gm{font-family:'GmarketSans','Noto Sans KR',sans-serif}
 .hero h1{font-size:28px;line-height:1.35;margin-bottom:10px}
 .hero p{font-size:15px;opacity:.9}
 
-.now{margin-top:-24px;position:relative;z-index:2;background:var(--card);border-radius:18px;padding:16px 18px;box-shadow:0 8px 24px rgba(27,58,92,.10);display:flex;align-items:center;gap:14px}
-.now .flag{font-size:30px;line-height:1}
-.now .k{font-size:12px;color:var(--muted)}
-.now .v{font-size:16px;font-weight:700;color:var(--navy)}
-.now .t{margin-left:auto;text-align:right}
-.now .t .clock{font-family:'GmarketSans',sans-serif;font-size:20px;color:var(--navy)}
+.now{margin-top:-24px;position:relative;z-index:2;background:var(--card);border-radius:18px;padding:16px 18px;box-shadow:0 8px 24px rgba(27,58,92,.10);display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.now .flag{font-size:30px;line-height:1;flex-shrink:0}
+.now .pl{flex:1 1 auto;min-width:0}
+.now .k{font-size:12px;color:var(--muted);white-space:nowrap}
+.now .v{font-size:16px;font-weight:700;color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.now .t{margin-left:auto;text-align:right;flex:0 0 auto}
+.now .t .clock{font-family:'GmarketSans',sans-serif;font-size:20px;color:var(--navy);white-space:nowrap}
+/* 좁은 화면·큰 글씨: 시간은 아래 줄로 내려 한 줄로 */
+@media (max-width:420px){
+  .now .t{flex:1 1 100%;margin-left:0;text-align:left;display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:10px}
+}
 
 section{margin-top:34px}
 section > h2{font-size:20px;color:var(--navy);margin-bottom:14px}
@@ -92,7 +97,9 @@ footer{text-align:center;margin-top:24px;color:var(--muted);font-size:14px}
 .back{margin-top:8px;border:0;background:transparent;color:var(--navy);font:inherit;font-size:14px;font-weight:700;text-decoration:underline;cursor:pointer;min-height:44px}
 .help{margin-top:12px;font-size:14px;color:var(--muted);background:var(--ivory);border-radius:12px;padding:10px 12px}
 
-@media (max-width:360px){.hero h1{font-size:24px}.door-h b{font-size:16px}.cal{height:660px}}
+@media (max-width:360px){.hero h1{font-size:24px}.door-h{gap:12px;padding:16px}.door-h .ic{width:44px;height:44px;font-size:22px}.door-h b{font-size:16px}.cal{height:660px}.over{letter-spacing:.08em}}
+.go{padding:10px 14px;text-align:center;line-height:1.35}
+.pw{word-break:keep-all}
 </style>
 </head>
 <body>
@@ -111,7 +118,7 @@ footer{text-align:center;margin-top:24px;color:var(--muted);font-size:14px}
 
   <div class="now">
     <div class="flag" id="nFlag">🛳</div>
-    <div><div class="k" data-i="nowK"></div><div class="v" id="nPlace"></div></div>
+    <div class="pl"><div class="k" data-i="nowK"></div><div class="v" id="nPlace"></div></div>
     <div class="t"><div class="k" data-i="nowT"></div><div class="clock" id="nClock"></div></div>
   </div>
 
