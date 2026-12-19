@@ -66,7 +66,8 @@ section > h2{font-size:20px;color:var(--navy);margin-bottom:14px}
 .class{padding:18px}
 .class .row{display:flex;align-items:center;gap:14px}
 .class .when{margin-top:14px;background:var(--ivory);border-radius:14px;padding:14px}
-.class .when .d{font-size:16px;font-weight:700;color:var(--navy)}
+.class .when .nk{font-size:12px;color:var(--muted)}
+.class .when .d{font-size:17px;font-weight:700;color:var(--navy);white-space:nowrap}
 .class .when .kst{font-size:13px;color:var(--muted);margin-top:2px}
 .class .cd{margin-top:8px;font-family:'GmarketSans',sans-serif;font-size:15px;color:var(--gold)}
 .class .live{color:var(--green)}
@@ -210,7 +211,7 @@ var T = {
   ko:{ title:'벨라의 크루즈 라운지', sub:'편하게 문을 골라 들어오세요 ☕',
        nowK:'지금 벨라가 있는 곳', nowT:'벨라의 현재 시간',
        meetH:'1:1로 만나요', d1:'처음 만나요', d1s:'카톡으로 인사하고 30분 줌으로 만나요',
-       d2:'크루즈클럽', d2s:'크루즈클럽 멤버·파트너 1:1 미팅',
+       d2:'크루즈클럽', d2s:'크루즈클럽 멤버·파트너 1:1',
        steps:['① 내 정보','② 날짜','③ 시간','④ 예약 완료 → 메일로 줌 링크'],
        calNote:'시간은 자동으로 내 나라 시간으로 보여요.',
        back:'← 내 정보 다시 쓰기',
@@ -270,6 +271,13 @@ var T = {
     try{ return new Intl.DateTimeFormat(lang==='ko'?'ko-KR':'en-US',{month:'long',day:'numeric',weekday:'short',hour:'numeric',minute:'2-digit'}).format(d); }
     catch(e){ return d.toString(); }
   }
+  function fmtShort(d){
+    try{
+      var parts=new Intl.DateTimeFormat(lang==='ko'?'ko-KR':'en-US',{month:'numeric',day:'numeric',weekday:'short',hour:'numeric',minute:'2-digit'}).formatToParts(d), o={};
+      parts.forEach(function(x){o[x.type]=x.value;});
+      return o.month+'/'+o.day+' ('+o.weekday+') '+(o.dayPeriod?o.dayPeriod+' ':'')+o.hour+':'+o.minute;
+    }catch(e){ return fmtLocal(d); }
+  }
   function place(now){
     var ds=kstDateStr(now);
     for(var i=0;i<PLACES.length;i++){ if(ds>=PLACES[i].from && ds<=PLACES[i].to) return PLACES[i]; }
@@ -300,7 +308,7 @@ var T = {
         help.hidden=true; form.innerHTML=''; form.hidden=true; wrap.hidden=true;
         door.querySelector('iframe').removeAttribute('src');
         if(D.kind==='kakao') dir.innerHTML='<p class="dt">'+L.dFirst+'</p><a class="go kk" href="'+esc(D.url)+'" target="_blank" rel="noopener">'+L.dFirstBtn+'</a>';
-        else dir.innerHTML='<p class="dt">'+L.dClub+'</p><a class="go" href="'+esc(D.url)+'" target="_blank" rel="noopener">'+L.dClubBtn+'</a><p class="pw">'+L.dId+' '+esc(D.id)+' · 🔑 '+L.pw+' '+esc(D.pw)+'</p>';
+        else dir.innerHTML='<p class="dt">'+L.dClub+'</p><a class="go" href="'+esc(D.url)+'" target="_blank" rel="noopener">'+L.dClubBtn+'</a><p class="pw">'+L.dId+' '+esc(D.id)+'<br>🔑 '+L.pw+' '+esc(D.pw)+'</p>';
       } else if(lang==='ko'){
         var extra=(L.fields[key]||[]).map(function(fd){
           return '<label>'+esc(fd[1])+' <small>'+L.opt+'</small></label><textarea name="'+fd[0]+'" rows="2"></textarea>';
@@ -339,7 +347,7 @@ var T = {
         else if(open) cd='<div class="cd live">⏰ '+L.soon+'</div>';
         else { var d=Math.floor(ms/864e5), h=Math.floor(ms%864e5/36e5), m=Math.floor(ms%36e5/6e4);
                cd='<div class="cd">⏳ '+(d?d+L.d+' ':'')+(d||h?h+L.h+' ':'')+m+L.m+' '+L.left+'</div>'; }
-        html+='<div class="when"><div class="d">'+L.next+' · '+esc(fmtLocal(n.start))+'</div>'+
+        html+='<div class="when"><div class="nk">'+L.next+'</div><div class="d">'+esc(fmtShort(n.start))+'</div>'+
               '<div class="kst">'+L.kst+' '+c.start+'~'+c.end+'</div>'+cd+'</div>';
         if(!c.zoom) html+='<span class="go off">'+L.noLink+'</span>';
         else if(open) html+='<a class="go" href="'+esc(c.zoom)+'" target="_blank" rel="noopener">'+L.enter+'</a>';
