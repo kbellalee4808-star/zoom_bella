@@ -67,6 +67,9 @@ section > h2{font-size:20px;color:var(--navy);margin-bottom:14px}
 .class .live{color:var(--green)}
 .go{display:flex;align-items:center;justify-content:center;margin-top:12px;min-height:54px;border-radius:14px;background:var(--gold);color:var(--navy);font-family:'GmarketSans',sans-serif;font-weight:700;font-size:16px;text-decoration:none;border:0;width:100%}
 .go.off{background:#ece6da;color:#9a917f;pointer-events:none}
+.direct p.dt{font-size:15px;line-height:1.6;color:var(--ink,#1f2a37);margin:4px 0 0}
+.direct .go{text-decoration:none}
+.direct .kk{background:#FEE500;color:#191919}
 .pw{margin-top:8px;font-size:13px;color:var(--muted);text-align:center}
 
 .about{display:flex;align-items:center;justify-content:center;gap:6px;min-height:52px;border-radius:14px;border:1.5px solid var(--navy);color:var(--navy);font-weight:700;text-decoration:none;margin-top:30px}
@@ -121,6 +124,7 @@ footer{text-align:center;margin-top:24px;color:var(--muted);font-size:14px}
         <span class="arr">›</span>
       </button>
       <div class="door-b" hidden>
+        <div class="direct" hidden></div>
         <div class="steps" data-steps></div>
         <form class="kform" novalidate></form>
         <div class="calwrap" hidden>
@@ -140,6 +144,7 @@ footer{text-align:center;margin-top:24px;color:var(--muted);font-size:14px}
         <span class="arr">›</span>
       </button>
       <div class="door-b" hidden>
+        <div class="direct" hidden></div>
         <div class="steps" data-steps></div>
         <form class="kform" novalidate></form>
         <div class="calwrap" hidden>
@@ -168,8 +173,14 @@ footer{text-align:center;margin-top:24px;color:var(--muted);font-size:14px}
    ✏️ 여기만 고치면 돼요
    ===================================================== */
 var CAL = {
-  first: { ko:'https://calendly.com/k-bellalee4808/30min',      en:'https://calendly.com/k-bellalee4808/nice-to-meet-you' },
+  first: { ko:'https://calendly.com/k-bellalee4808/30min',      en:'https://calendly.com/k-bellalee4808/cruise-club' },
   club:  { ko:'https://calendly.com/k-bellalee4808/meet-with-me', en:'https://calendly.com/k-bellalee4808/cruise-club' }
+};
+/* 한국어 화면의 1:1 문: 캘린들리 대신 바로 연결
+   처음 만나요 → 카톡으로 먼저 인사 / 크루즈클럽 → 벨라 상담 줌방 바로 입장 */
+var DIRECT = {
+  first: { kind:'kakao', url:'https://open.kakao.com/o/sbJudavg' },
+  club:  { kind:'zoom',  url:'https://us06web.zoom.us/j/84911424306?pwd=b9zFtGvLW0TLsxU4T8bGylnXdUEGz6.1', id:'849 1142 4306', pw:'1004' }
 };
 /* 강의: 한국 시간 기준. zoom이 비어 있으면 '링크 준비 중'으로 나와요 */
 var CLASSES = {
@@ -191,7 +202,7 @@ var ABOUT = 'https://kbellalee4808-star.github.io/zoom_bella/';
 var T = {
   ko:{ title:'벨라의 크루즈 라운지', sub:'편하게 문을 골라 들어오세요 ☕',
        nowK:'지금 벨라가 있는 곳', nowT:'벨라의 현재 시간',
-       meetH:'1:1로 만나요', d1:'처음 만나요', d1s:'벨라와 처음 만나는 30분 줌 미팅',
+       meetH:'1:1로 만나요', d1:'처음 만나요', d1s:'카톡으로 인사하고 30분 줌으로 만나요',
        d2:'크루즈클럽', d2s:'크루즈클럽 멤버·파트너 1:1 미팅',
        steps:['① 내 정보','② 날짜','③ 시간','④ 예약 완료 → 메일로 줌 링크'],
        calNote:'시간은 자동으로 내 나라 시간으로 보여요.',
@@ -208,6 +219,10 @@ var T = {
        classH:'줌 강의실', next:'다음 강의', kst:'한국 시간', left:'남음', live:'지금 강의 중이에요!',
        soon:'곧 시작해요!', enter:'📲 지금 입장하기', locked:'시작 10분 전에 입장 버튼이 열려요',
        noLink:'입장 링크는 준비 중이에요', pw:'입장 비밀번호', d:'일', h:'시간', m:'분',
+       dFirst:'카톡으로 먼저 편하게 인사 주세요 😊<br>서로 편한 시간을 정하면, 그때 줌 링크를 보내드릴게요.',
+       dFirstBtn:'💬 벨라에게 카톡으로 인사하기',
+       dClub:'📌 <b>카톡으로 시간을 먼저 맞춘 뒤</b>, 약속한 시간에 입장해 주세요.',
+       dClubBtn:'📲 벨라 상담방 입장하기', dId:'회의 ID',
        about:'👋 벨라가 궁금하다면 소개 보기', foot:'· 벨라 크루즈 노마드 🛳 ·' },
   en:{ title:"Bella's Cruise Lounge", sub:'Pick a door and come on in ☕',
        nowK:'Where Bella is now', nowT:"Bella's local time",
@@ -269,7 +284,17 @@ var T = {
       door.querySelector('[data-guide]').innerHTML = lang==='ko' ? L.guide : '';
       door.querySelector('[data-guide]').hidden = lang!=='ko';
       help.hidden = lang!=='ko';
-      if(lang==='ko'){
+      var dir=door.querySelector('.direct'), D=DIRECT[key];
+      var useDirect = (lang==='ko' && D);
+      dir.hidden=!useDirect;
+      door.querySelector('[data-steps]').hidden=useDirect;
+      door.querySelector('.ext').hidden=useDirect;
+      if(useDirect){
+        help.hidden=true; form.innerHTML=''; form.hidden=true; wrap.hidden=true;
+        door.querySelector('iframe').removeAttribute('src');
+        if(D.kind==='kakao') dir.innerHTML='<p class="dt">'+L.dFirst+'</p><a class="go kk" href="'+esc(D.url)+'" target="_blank" rel="noopener">'+L.dFirstBtn+'</a>';
+        else dir.innerHTML='<p class="dt">'+L.dClub+'</p><a class="go" href="'+esc(D.url)+'" target="_blank" rel="noopener">'+L.dClubBtn+'</a><p class="pw">'+L.dId+' '+esc(D.id)+' · 🔑 '+L.pw+' '+esc(D.pw)+'</p>';
+      } else if(lang==='ko'){
         var extra=(L.fields[key]||[]).map(function(fd){
           return '<label>'+esc(fd[1])+' <small>'+L.opt+'</small></label><textarea name="'+fd[0]+'" rows="2"></textarea>';
         }).join('');
