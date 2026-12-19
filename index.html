@@ -17,7 +17,7 @@
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%}
 [hidden]{display:none!important}
-body{font-family:'Noto Sans KR',-apple-system,sans-serif;background:var(--ivory);color:var(--ink);line-height:1.65;word-break:keep-all;overflow-wrap:break-word;padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+body{font-family:'Noto Sans KR',-apple-system,sans-serif;background:var(--ivory);color:var(--ink);line-height:1.65;word-break:keep-all;overflow-wrap:break-word;padding-bottom:calc(90px + env(safe-area-inset-bottom))}
 .wrap{max-width:520px;margin:0 auto;padding:0 20px}
 .gm{font-family:'GmarketSans','Noto Sans KR',sans-serif}
 
@@ -73,15 +73,21 @@ h2{font-family:'GmarketSans',sans-serif;font-size:21px;color:var(--navy);margin:
 
 footer{margin-top:44px;text-align:center;font-size:13px;color:var(--muted)}
 
-/* sticky bar */
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:25;background:rgba(250,247,242,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
-.bar .in{max-width:520px;margin:0 auto}
-.go{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;border-radius:16px;background:var(--navy);color:#fff;font-family:'GmarketSans',sans-serif;font-weight:700;font-size:17px;text-decoration:none;text-align:center;padding:8px 14px;line-height:1.3;box-shadow:0 6px 18px rgba(27,58,92,.25)}
+/* CTA */
+.go{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;border-radius:16px;background:var(--navy);color:#fff;font-family:'GmarketSans',sans-serif;font-weight:700;font-size:17px;text-decoration:none;text-align:center;padding:8px 14px;line-height:1.3}
 .go .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);flex-shrink:0}
-.sub2{margin-top:8px;display:flex;justify-content:center;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted)}
-.sub2 button,.sub2 a{border:0;background:transparent;font:inherit;font-size:13px;color:var(--navy);font-weight:700;cursor:pointer;text-decoration:none;min-height:32px;display:inline-flex;align-items:center;gap:4px}
+.hero-go{margin:26px auto 0;max-width:320px;background:var(--gold);color:var(--navy)}
+.hero-go .dot{background:var(--navy)}
+.endcta{margin-top:44px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px 20px;text-align:center}
+.endcta .t{font-size:15px;color:var(--navy);font-weight:700;margin-bottom:14px}
+.sub2{margin-top:10px;display:flex;justify-content:center;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--muted)}
+.sub2 button,.sub2 a{border:0;background:transparent;font:inherit;font-size:13.5px;color:var(--navy);font-weight:700;cursor:pointer;text-decoration:none;min-height:36px;display:inline-flex;align-items:center;gap:4px}
 .sub2 .pw b{letter-spacing:.06em}
-.toast{position:fixed;left:50%;bottom:calc(140px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--navy);color:#fff;font-size:14px;padding:8px 16px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:40;white-space:nowrap}
+/* floating pill: only between hero and end */
+.fab{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:25;display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:#fff;font-family:'GmarketSans',sans-serif;font-weight:700;font-size:15px;text-decoration:none;padding:13px 22px;border-radius:999px;box-shadow:0 8px 22px rgba(27,58,92,.3);white-space:nowrap}
+.fab .dot{width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.fab.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--navy);color:#fff;font-size:14px;padding:8px 16px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:40;white-space:nowrap}
 .toast.on{opacity:1}
 
 @media (max-width:340px){.wrap{padding:0 16px}.hero{margin:0 -16px}.gal{margin:18px -22px 0}.gal figure{flex-basis:82%}.go{font-size:16px}}
@@ -101,10 +107,11 @@ footer{margin-top:44px;text-align:center;font-size:13px;color:var(--muted)}
     <h1 data-h="title"></h1>
     <p class="sub" data-i="sub"></p>
     <div class="meta" data-meta></div>
+    <a class="go hero-go" id="heroGo" target="_blank" rel="noopener"><span class="dot"></span><span data-i="ctaBtn"></span></a>
   </header>
 
   <section>
-    <div class="over">YOUR HOST</div>
+    <div class="over">ABOUT BELLA</div>
     <h2 data-i="hostTitle"></h2>
     <div class="host">
       <div class="nm" id="hName"></div>
@@ -133,18 +140,19 @@ footer{margin-top:44px;text-align:center;font-size:13px;color:var(--muted)}
     <p class="dnote" data-i="dNote"></p>
   </section>
 
+  <div class="endcta" id="endCta">
+    <p class="t" data-i="endLead"></p>
+    <a class="go" id="endGo" target="_blank" rel="noopener"><span class="dot"></span><span data-i="ctaBtn"></span></a>
+    <div class="sub2">
+      <button type="button" class="pw pwc"><span data-i="pwLabel"></span> <b class="pwCode"></b> <span data-i="copy"></span></button>
+      <a class="chatLink" target="_blank" rel="noopener" data-i="chat"></a>
+    </div>
+  </div>
+
   <footer data-i="foot"></footer>
 </div>
 
-<div class="bar">
-  <div class="in">
-    <a class="go" id="goBtn" target="_blank" rel="noopener"><span class="dot"></span><span data-i="ctaBtn"></span></a>
-    <div class="sub2">
-      <button type="button" class="pw" id="pwCopy"><span data-i="pwLabel"></span> <b id="pwCode"></b> <span data-i="copy"></span></button>
-      <a id="chatLink" target="_blank" rel="noopener" data-i="chat"></a>
-    </div>
-  </div>
-</div>
+<a class="fab" id="fab" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1"><span class="dot"></span><span data-i="fab"></span></a>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -172,7 +180,7 @@ var T = {
     title:'얼굴 보고 편하게<br><em>1:1로</em> 이야기 나눠요',
     sub:'결정하는 자리가 아니라, 알아보는 자리예요',
     meta:['⏱ 30분 내외','🎥 ZOOM','😊 카메라 켜주세요'],
-    hostTitle:'진행자를 소개할게요',
+    hostTitle:'안녕하세요, 벨라예요',
     facts:['🛳 크루즈 노마드 <b>10년 / 2년 / 22번</b>','📖 '],
     ig:'인스타그램에서 더 보기 →',
     topicTitle:'궁금한 쪽을 골라보세요',
@@ -184,7 +192,7 @@ var T = {
     dqs:['당신의 꿈은 무엇인가요?','시간과 장소에 묶이지 않는다면, 가장 가고 싶은 곳은 어디인가요?'],
     dNote:'정답은 없어요. 줌에서 이 이야기부터 나눠요 ☕',
     foot:'· 벨라 크루즈 노마드 ·',
-    ctaBtn:'약속한 시간에 줌 입장하기',
+    ctaBtn:'줌 입장하기', fab:'줌 입장하기', endLead:'약속한 시간에 아래 버튼을 눌러주세요 ☕',
     pwLabel:'🔑 비밀번호', copy:'복사', copied:'비밀번호가 복사됐어요 ✓',
     chat:'💬 카톡으로 시간 맞추기'
   },
@@ -192,7 +200,7 @@ var T = {
     title:'Let\'s talk it through,<br><em>just the two of us</em>',
     sub:'Not a decision meeting — just a chance to learn',
     meta:['⏱ About 30 min','🎥 ZOOM','😊 Camera on, please'],
-    hostTitle:'Meet your host',
+    hostTitle:'Hi, I\'m Bella',
     facts:['📖 '],
     ig:'See more on Instagram →',
     topicTitle:'Pick what you\'re curious about',
@@ -204,7 +212,7 @@ var T = {
     dqs:['What is your dream?','If time and place didn\'t hold you back, where would you go first?'],
     dNote:'There are no right answers. We\'ll start right here ☕',
     foot:'· Bella Cruise Nomad ·',
-    ctaBtn:'Join on Zoom at our time',
+    ctaBtn:'Join on Zoom', fab:'Join on Zoom', endLead:'Tap below at our meeting time ☕',
     pwLabel:'🔑 Passcode', copy:'Copy', copied:'Passcode copied ✓',
     chat:'💬 Set a time on WhatsApp'
   }
@@ -219,8 +227,8 @@ var T = {
   var tab='travel';
 
   document.getElementById('avatar').style.backgroundImage='url('+PHOTO_AVATAR+')';
-  document.getElementById('goBtn').href=HOST.zoom;
-  document.getElementById('pwCode').textContent=HOST.pw;
+  ['heroGo','endGo','fab'].forEach(function(id){ document.getElementById(id).href=HOST.zoom; });
+  document.querySelectorAll('.pwCode').forEach(function(el){ el.textContent=HOST.pw; });
 
   function renderTopic(){
     var L=T[lang];
@@ -243,7 +251,7 @@ var T = {
     document.getElementById('gal').innerHTML=GALLERY.map(function(g){return '<figure><img src="'+g[0]+'" alt="'+esc(en?g[2]:g[1])+'" loading="lazy"><figcaption>'+esc(en?g[2]:g[1])+'</figcaption></figure>';}).join('');
     var ig=document.getElementById('hIg'); ig.href='https://instagram.com/'+(en?HOST.igEn:HOST.ig); ig.textContent=L.ig;
     document.getElementById('dream').innerHTML=L.dqs.map(function(q){return '<q>'+esc(q)+'</q>';}).join('');
-    document.getElementById('chatLink').href=HOST.chat[lang];
+    document.querySelectorAll('.chatLink').forEach(function(a){ a.href=HOST.chat[lang]; });
     renderTopic();
   }
   document.querySelectorAll('.seg button').forEach(function(b){ b.addEventListener('click',function(){ tab=b.getAttribute('data-tab'); renderTopic(); }); });
@@ -251,12 +259,20 @@ var T = {
 
   var toastT;
   function toast(msg){ var t=document.getElementById('toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(function(){t.classList.remove('on');},1800); }
-  document.getElementById('pwCopy').addEventListener('click',function(){
+  document.querySelector('.pwc').addEventListener('click',function(){
     var done=function(){ toast(T[lang].copied); };
     if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(HOST.pw).then(done,function(){ fallback(); done(); }); } else { fallback(); done(); }
     function fallback(){ var ta=document.createElement('textarea'); ta.value=HOST.pw; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} document.body.removeChild(ta); }
   });
   render();
+
+  /* 떠 있는 버튼: 첫 화면 버튼과 마지막 버튼이 안 보일 때만 */
+  var fab=document.getElementById('fab'), vis={heroGo:true,endCta:false};
+  function upd(){ var on=!vis.heroGo && !vis.endCta; fab.classList.toggle('on',on); fab.setAttribute('aria-hidden',!on); fab.tabIndex=on?0:-1; }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ vis[e.target.id]=e.isIntersecting; }); upd(); });
+    io.observe(document.getElementById('heroGo')); io.observe(document.getElementById('endCta'));
+  }
 })();
 </script>
 </body>
