@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meet Bella</title>
+<meta name="claude:search" content="한 달 달력에서 신규 상담 줌 미팅이 가능한 날짜와 시간(한국 시간)을 보여주는 페이지. 날짜를 누르면 가능한 시간이 나오고, 요청 문구를 복사해 카카오톡으로 보낼 수 있다. 바다색 달력 형태의 예약 가능 시간표.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--sea:light-dark(#0a5c8a,#0d3550);--bg:light-dark(#ffffff,#0a1a26);--ink:light-dark(#0f2233,#e8f1f7);--soft:light-dark(#eaf4fa,#12293a);--line:light-dark(#d3e4ee,#21405a);--mute:light-dark(#5a7185,#9db4c6);--coral:#ff5a4e;--ok:light-dark(#0a7d5a,#3ed3a0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2{line-height:1.1;margin:0}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--sea);color:#fff;padding:18px 0 14px}
+.hero h1{font-size:clamp(30px,7vw,44px);font-weight:800;letter-spacing:-.01em}
+.hero .sub{margin:4px 0 0;font-weight:500;color:#fff;opacity:.9}
+.hero p{margin:6px 0 0;color:#d8ecf8;max-width:60ch}
+.keys{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px;font-size:14px}
+.keys span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block;flex:none}
+.d-ok{background:#3ed3a0}.d-tue{background:#ffd166}.d-no{background:#8aa3b6}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <h1>Meet Bella</h1>
+    <p class="sub">벨라와 만날 수 있는 날</p>
+    <p>날짜와 시간을 골라 카톡으로 보내주세요.</p>
+    <div class="keys">
+      <span><i class="dot d-ok"></i>큰 글씨는 🇰🇷 한국 시간</span>
+      <span>작은 글씨는 벨라 현지 시간 (🇺🇸 미국 · 🇹🇭 치앙마이)</span>
+    </div>
+  </div>
+</header>
+
+<style>
+.cal{padding:14px 0 4px;max-width:420px;margin:0 auto}
+.mon{font-size:17px;font-weight:800;margin:8px 0 4px;color:var(--sea)}
+:root[data-theme=dark] .mon{color:#7cc4ee}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .mon{color:#7cc4ee}}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px 3px}
+.wd{font-size:13px;text-align:center;color:var(--mute);padding:1px 0}
+.wd.sun{color:var(--coral)}
+.day{min-height:32px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.day b{font-size:15px}
+.day small{display:none}
+.day.ok{background:light-dark(#e3f7ef,#10352b);border-color:light-dark(#9fdcc3,#1f6b54)}
+.day.off{border-color:transparent;background:none;color:var(--mute);opacity:.45;cursor:default}
+.day.sel{outline:3px solid var(--coral);outline-offset:1px}
+.day.pay b::after{content:"";display:block;width:6px;height:6px;margin:2px auto 0;border-radius:50%;background:var(--coral)}
+.blank{min-height:32px}
+.note{font-size:13px;color:var(--mute);margin:6px 0 0}
+</style>
+<main class="wrap">
+<section class="cal" aria-label="달력">
+  <div id="cal"></div>
+  <p class="note">기간 2026년 12월 22일 ~ 2027년 1월 20일</p>
+</section>
+
+<style>
+.panel{max-width:420px;margin:10px auto 6px;border-radius:14px;background:var(--soft);padding:14px}
+.panel h2{font-size:22px}
+.panel .where{margin:4px 0 8px;color:var(--mute);font-size:14px}
+.slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.slot{min-height:44px;padding:6px 8px;border-radius:14px!important;line-height:1.3;border-radius:999px;border:2px solid var(--sea);background:var(--bg);color:var(--ink);font-weight:700}
+.slot[aria-pressed=true]{background:var(--sea);color:#fff}
+.msg{margin-top:10px;padding:10px;line-height:1.35;border-radius:10px;background:var(--bg);border:1px dashed var(--line);white-space:pre-line;font-size:15px}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.copy{flex:none;min-height:40px;padding:6px 14px;font-size:15px;border:0;border-radius:10px;background:var(--coral);color:#fff;font-weight:700}
+.copy:disabled{opacity:.45;cursor:default}
+.why{margin:0;font-size:15px}
+.slot small{font-weight:500;font-size:13px;opacity:.85}
+</style>
+<section class="panel" id="panel" aria-live="polite">
+  <div class="ph"><h2 id="pTitle">날짜를 눌러주세요</h2><button class="copy" id="pCopy" hidden>복사하기</button></div>
+  <p class="where" id="pWhere">초록색 날짜를 누르면 가능한 시간이 나와요.</p>
+  <div class="slots" id="pSlots"></div>
+  <div class="msg" id="pMsg" hidden></div>
+</section>
+
+<style>
+.tue{display:block;max-width:420px;margin:6px auto 28px;padding:14px 16px;border-radius:14px;background:var(--sea);color:#fff;text-decoration:none;text-align:center}
+.tue b{display:block;font-size:17px}
+.tue span{font-size:14px;opacity:.85}
+</style>
+<a class="tue" href="https://kbellalee4808-star.github.io/zoom_bella/lounge/"><b>멤버십 설명은 화요일 줌 강의로 →</b><span>매주 화요일 한국 밤 8:30 · 라운지에서 입장</span></a>
+</main>
+
+<script>
+{
+const NO={'2027-01-04':'배를 갈아타는 날이에요','2027-01-09':'하선하고 이동하는 날이에요','2027-01-10':'귀국 비행기 타는 날이에요','2027-01-11':'이동하는 날이에요','2027-01-12':'이동하는 날이에요','2027-01-17':'치앙마이에서 한국으로 이동하는 날이에요'};
+const WD=['일','월','화','수','목','금','토'];
+const start=new Date(2026,11,22),end=new Date(2027,0,20);
+const key=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const label=d=>`${d.getMonth()+1}월 ${d.getDate()}일 (${WD[d.getDay()]})`;
+const PORT=['2026-12-22','2026-12-25','2026-12-26','2026-12-28','2026-12-29','2026-12-31','2027-01-01','2027-01-02','2027-01-06','2027-01-08'];
+const place=d=>d<new Date(2027,0,11)?'us':d<new Date(2027,0,18)?'cnx':'kr';
+function morning(d){
+  const k=key(d),p=place(d);
+  if(NO[k]||p==='us')return[];
+  if(p==='cnx')return[['🇰🇷 오후 1:00','🇹🇭 낮 11:00'],['🇰🇷 오후 2:00','🇹🇭 낮 12:00']];
+  return[['🇰🇷 아침 9:00',''],['🇰🇷 아침 10:00','']];
+}
+function evening(d){
+  const k=key(d),w=d.getDay(),p=place(d);
+  if(NO[k]||w===4)return[];
+  if(p==='us'&&!PORT.includes(k))return[];
+  const L=(us,cnx)=>p==='us'?'🇺🇸 '+us:p==='cnx'?'🇹🇭 '+cnx:'';
+  if(w===2)return[['🇰🇷 밤 8:30 멤버십 강의',L('아침 6:30','저녁 6:30')]];
+  return[['🇰🇷 밤 9:00',L('아침 7:00','저녁 7:00')],['🇰🇷 밤 10:00',L('아침 8:00','저녁 8:00')]];
+}
+function info(d){const slots=[...morning(d),...evening(d)];return{t:slots.length?'ok':'no',slots}}
+const where=d=>({us:'벨라는 이날 항구에 있어요 (현지 인터넷으로 줌 진행)',cnx:'벨라는 치앙마이에 있어요',kr:'벨라는 한국에 있어요'})[place(d)];
+const days=[];for(let d=new Date(start);d<=end;d.setDate(d.getDate()+1))days.push(new Date(d));
+const months=[...new Set(days.map(d=>d.getFullYear()*12+d.getMonth()))];
+document.getElementById('cal').innerHTML=months.map(m=>{
+  const list=days.filter(d=>d.getFullYear()*12+d.getMonth()===m);
+  const f=list[0];
+  return `<div class="mon">${f.getFullYear()}년 ${f.getMonth()+1}월</div><div class="grid">`+
+    WD.map((w,i)=>`<div class="wd${i?'':' sun'}">${w}</div>`).join('')+
+    '<div class="blank"></div>'.repeat(f.getDay())+
+    list.map(d=>{const x=info(d),k=key(d);return x.t==='ok'?`<button class="day ok" data-k="${k}" aria-label="${label(d)} 미팅 가능"><b>${d.getDate()}</b></button>`:`<div class="day off" aria-hidden="true"><b>${d.getDate()}</b></div>`}).join('')+
+    '</div>';
+}).join('');
+const $=id=>document.getElementById(id);
+let cur=null,slot=null;
+function show(k){
+  const d=days.find(x=>key(x)===k),x=info(d);cur=d;slot=null;
+  document.querySelectorAll('.day').forEach(b=>b.classList.toggle('sel',b.dataset.k===k));
+  $('pTitle').textContent=label(d);
+  $('pWhere').textContent=where(d)+' · 시간은 모두 한국 시간이에요';
+  $('pSlots').innerHTML=x.slots.map(s=>`<button class="slot" aria-pressed="false" data-t="${s[0]}${s[1]?' ('+s[1]+')':''}">${s[0]}${s[1]?`<br><small>${s[1]}</small>`:''}</button>`).join('');
+  $('pMsg').hidden=true;$('pCopy').hidden=!x.slots.length;$('pCopy').disabled=true;$('pCopy').textContent='복사하기';
+}
+function msg(){return `벨라님~ 신규 미팅 요청드려요 😊\n날짜: ${label(cur)}\n시간: ${slot}\n들어오실 분: (이름)\n소개한 사람: (내 이름)`}
+$('cal').addEventListener('click',e=>{const b=e.target.closest('.day');if(b)show(b.dataset.k)});
+$('pSlots').addEventListener('click',e=>{
+  const b=e.target.closest('.slot');if(!b)return;slot=b.dataset.t;
+  document.querySelectorAll('.slot').forEach(s=>s.setAttribute('aria-pressed',s===b));
+  $('pMsg').textContent=msg();$('pMsg').hidden=false;$('pCopy').disabled=false;$('pCopy').textContent='복사하기';
+});
+$('pCopy').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(msg());$('pCopy').textContent='복사 완료!'}
+  catch(err){$('pCopy').textContent='문구를 길게 눌러 복사'}
+});
+const first=days.find(d=>info(d).t==='ok');if(first)show(key(first));
+}
+</script>
+</body>
+</html>
