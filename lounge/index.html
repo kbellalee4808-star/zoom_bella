@@ -76,6 +76,7 @@ section > h2{font-size:20px;color:var(--navy);margin-bottom:14px}
 .direct p.dt{font-size:15px;line-height:1.6;color:var(--ink,#1f2a37);margin:4px 0 0}
 .direct .go{text-decoration:none}
 .direct .kk{background:#FEE500;color:#191919}
+.direct .ol{background:#fff;color:var(--navy);border:2px solid var(--gold);margin-top:10px}
 .pw{margin-top:8px;font-size:13px;color:var(--muted);text-align:center}
 
 .about{display:flex;align-items:center;justify-content:center;gap:6px;min-height:52px;border-radius:14px;border:1.5px solid var(--navy);color:var(--navy);font-weight:700;text-decoration:none;margin-top:30px}
@@ -188,7 +189,7 @@ var CAL = {
    처음 만나요 → 카톡으로 먼저 인사 / 크루즈클럽 → 벨라 상담 줌방 바로 입장 */
 var DIRECT = {
   first: { kind:'kakao', url:'https://open.kakao.com/o/sbJudavg' },
-  club:  { kind:'zoom',  url:'https://us06web.zoom.us/j/84911424306?pwd=b9zFtGvLW0TLsxU4T8bGylnXdUEGz6.1', id:'849 1142 4306', pw:'1004' }
+  club:  { kind:'zoom',  kakao:'https://open.kakao.com/o/sbJudavg', url:'https://us06web.zoom.us/j/84911424306', id:'849 1142 4306' }
 };
 /* 강의: 한국 시간 기준. zoom이 비어 있으면 '링크 준비 중'으로 나와요 */
 var CLASSES = {
@@ -230,7 +231,8 @@ var T = {
        dFirst:'카톡으로 먼저 편하게 인사 주세요 😊<br>서로 편한 시간을 정하면, 그때 줌 링크를 보내드릴게요.',
        dFirstBtn:'💬 벨라에게 카톡으로 인사하기',
        dClub:'📌 <b>카톡으로 시간을 먼저 맞춘 뒤</b>, 약속한 시간에 입장해 주세요.',
-       dClubBtn:'📲 벨라 상담방 입장하기', dId:'회의 ID',
+       dClubKk:'💬 ① 카톡으로 시간 맞추기',
+       dClubBtn:'📲 ② 약속한 시간에 줌 입장하기', dId:'회의 ID',
        about:'👋 벨라가 궁금하다면 소개 보기', foot:'· 벨라 크루즈 노마드 🛳 ·' },
   en:{ title:"Bella's Cruise Lounge", sub:'Pick a door and come on in ☕',
        nowK:'Where Bella is now', nowT:"Bella's local time",
@@ -308,7 +310,7 @@ var T = {
         help.hidden=true; form.innerHTML=''; form.hidden=true; wrap.hidden=true;
         door.querySelector('iframe').removeAttribute('src');
         if(D.kind==='kakao') dir.innerHTML='<p class="dt">'+L.dFirst+'</p><a class="go kk" href="'+esc(D.url)+'" target="_blank" rel="noopener">'+L.dFirstBtn+'</a>';
-        else dir.innerHTML='<p class="dt">'+L.dClub+'</p><a class="go" href="'+esc(D.url)+'" target="_blank" rel="noopener">'+L.dClubBtn+'</a><p class="pw">'+L.dId+' '+esc(D.id)+'<br>🔑 '+L.pw+' '+esc(D.pw)+'</p>';
+        else dir.innerHTML='<p class="dt">'+L.dClub+'</p>'+(D.kakao?'<a class="go kk" href="'+esc(D.kakao)+'" target="_blank" rel="noopener">'+L.dClubKk+'</a>':'')+'<a class="go'+(D.kakao?' ol':'')+'" href="'+esc(D.url)+'" target="_blank" rel="noopener">'+L.dClubBtn+'</a><p class="pw">'+L.dId+' '+esc(D.id)+'</p>';
       } else if(lang==='ko'){
         var extra=(L.fields[key]||[]).map(function(fd){
           return '<label>'+esc(fd[1])+' <small>'+L.opt+'</small></label><textarea name="'+fd[0]+'" rows="2"></textarea>';
