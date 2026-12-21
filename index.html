@@ -144,7 +144,6 @@ footer{margin-top:44px;text-align:center;font-size:13px;color:var(--muted)}
     <p class="t" data-i="endLead"></p>
     <a class="go" id="endGo" target="_blank" rel="noopener"><span class="dot"></span><span data-i="ctaBtn"></span></a>
     <div class="sub2">
-      <button type="button" class="pw pwc"><span data-i="pwLabel"></span> <b class="pwCode"></b> <span data-i="copy"></span></button>
       <a class="chatLink" target="_blank" rel="noopener" data-i="chat"></a>
     </div>
   </div>
@@ -169,8 +168,7 @@ var HOST = {
   book:'『세상에 지지 않을 용기』 저자',
   bookEn:'Author of a Korean travel-life essay book',
   ig:'bellaleeon', igEn:'bella.cruisenomad',
-  zoom:'https://us06web.zoom.us/j/84911424306?pwd=b9zFtGvLW0TLsxU4T8bGylnXdUEGz6.1',
-  pw:'1004',
+  zoom:'https://us06web.zoom.us/j/84911424306',
   chat:{ ko:'https://open.kakao.com/o/sbJudavg', en:'https://wa.me/message/Z4O3P5NCX6W2C1' }
 };
 /* ===================================================== */
@@ -228,7 +226,6 @@ var T = {
 
   document.getElementById('avatar').style.backgroundImage='url('+PHOTO_AVATAR+')';
   ['heroGo','endGo','fab'].forEach(function(id){ document.getElementById(id).href=HOST.zoom; });
-  document.querySelectorAll('.pwCode').forEach(function(el){ el.textContent=HOST.pw; });
 
   function renderTopic(){
     var L=T[lang];
@@ -259,11 +256,6 @@ var T = {
 
   var toastT;
   function toast(msg){ var t=document.getElementById('toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(function(){t.classList.remove('on');},1800); }
-  document.querySelector('.pwc').addEventListener('click',function(){
-    var done=function(){ toast(T[lang].copied); };
-    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(HOST.pw).then(done,function(){ fallback(); done(); }); } else { fallback(); done(); }
-    function fallback(){ var ta=document.createElement('textarea'); ta.value=HOST.pw; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} document.body.removeChild(ta); }
-  });
   render();
 
   /* 떠 있는 버튼: 첫 화면 버튼과 마지막 버튼이 안 보일 때만 */
